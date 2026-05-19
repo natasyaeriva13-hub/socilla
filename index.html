@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Socilla - Beauty & Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --purple: #6B4EFF;
+    --purple-light: #8B72FF;
+    --purple-pale: #EEE9FF;
+    --pink: #FF6B9D;
+    --pink-light: #FFD6E7;
+    --bg: #F0EEFF;
+    --white: #FFFFFF;
+    --text: #2D2A3E;
+    --text-muted: #7B7A8E;
+    --border: #DDD8F5;
+    --card-bg: #FFFFFF;
+    --star: #FFB347;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: var(--purple);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(107,78,255,0.3);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: white;
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: #FFD6E7; }
+  .nav-search {
+    flex: 1;
+    max-width: 420px;
+    margin: 0 32px;
+    position: relative;
+  }
+  .nav-search input {
+    width: 100%;
+    padding: 8px 16px 8px 40px;
+    border-radius: 20px;
+    border: none;
+    background: rgba(255,255,255,0.18);
+    color: white;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+  }
+  .nav-search input::placeholder { color: rgba(255,255,255,0.65); }
+  .nav-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+  .nav-icons { display: flex; align-items: center; gap: 20px; }
+  .nav-icons a { color: white; text-decoration: none; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0.9; cursor: pointer; }
+  .nav-icons a:hover { opacity: 1; }
+  .nav-icons svg { width: 20px; height: 20px; }
+  .cart-badge { position: relative; }
+  .badge { position: absolute; top: -6px; right: -6px; background: var(--pink); color: white; font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* SUBNAV */
+  .subnav {
+    background: #5A3EDD;
+    padding: 0 40px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    height: 38px;
+  }
+  .subnav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .subnav a:hover, .subnav a.active { color: white; }
+
+  /* BANNER */
+  .banner {
+    background: linear-gradient(135deg, #FF6B9D 0%, #C44FD8 40%, #6B4EFF 100%);
+    margin: 16px 40px;
+    border-radius: 16px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .banner-content h2 { color: white; font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .banner-content p { color: rgba(255,255,255,0.85); margin: 8px 0 16px; font-size: 14px; }
+  .banner-btn {
+    background: white;
+    color: var(--purple);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s;
+  }
+  .banner-btn:hover { transform: scale(1.04); }
+  .banner-badge {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 1;
+  }
+  .banner-badge .num { font-size: 36px; font-weight: 800; line-height: 1; }
+  .banner-badge .extra { font-size: 13px; font-weight: 700; color: #FFD6E7; }
+  .banner-badge .label { font-size: 11px; opacity: 0.85; }
+
+  /* CATEGORY TABS */
+  .section { padding: 20px 40px; }
+  .section-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+  .cats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cat-pill {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--purple);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+  }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(107,78,255,0.12); }
+  .product-img-wrap {
+    background: var(--purple-pale);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .product-img-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .wishlist-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+  .wishlist-btn:hover { transform: scale(1.15); }
+  .wishlist-btn.active svg { fill: #FF6B9D; stroke: #FF6B9D; }
+  .discount-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 8px;
+  }
+  .product-info { padding: 10px 12px 12px; }
+  .product-brand { font-size: 10.5px; color: var(--purple); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .product-name { font-size: 12.5px; color: var(--text); font-weight: 600; line-height: 1.4; height: 34px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .product-rating { display: flex; align-items: center; gap: 4px; margin: 5px 0; }
+  .stars { color: var(--star); font-size: 11px; }
+  .rating-count { font-size: 10.5px; color: var(--text-muted); }
+  .product-price { font-size: 14px; font-weight: 800; color: var(--purple); }
+  .product-price-orig { font-size: 11px; color: var(--text-muted); text-decoration: line-through; margin-left: 4px; font-weight: 400; }
+  .add-cart-btn {
+    width: 100%;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .add-cart-btn:hover { background: var(--purple-light); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 20px;
+    width: 700px;
+    max-width: 94vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--purple-pale);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--purple);
+    font-weight: 700;
+    z-index: 10;
+  }
+  .modal-body { display: flex; gap: 0; }
+  .modal-img-side {
+    width: 280px;
+    min-width: 280px;
+    background: var(--purple-pale);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    border-radius: 20px 0 0 20px;
+    gap: 12px;
+  }
+  .modal-img-main { font-size: 80px; }
+  .modal-thumbs { display: flex; gap: 8px; }
+  .modal-thumb {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .modal-thumb:hover, .modal-thumb.active { border-color: var(--purple); }
+  .modal-info-side { flex: 1; padding: 28px 28px 28px 24px; }
+  .modal-brand { font-size: 11.5px; color: var(--purple); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .modal-name { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 10px; }
+  .modal-rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .modal-price { font-size: 26px; font-weight: 800; color: var(--purple); }
+  .modal-price-orig { font-size: 14px; color: var(--text-muted); text-decoration: line-through; margin-left: 8px; }
+  .modal-discount-badge { background: var(--pink); color: white; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; margin-left: 6px; }
+  .modal-section-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 8px; }
+  .shade-options { display: flex; gap: 6px; flex-wrap: wrap; }
+  .shade-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .shade-dot:hover, .shade-dot.active { border-color: var(--purple); transform: scale(1.15); }
+  .modal-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-top: 12px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-wishlist-lg {
+    background: var(--purple-pale);
+    color: var(--purple);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-wishlist-lg:hover { background: var(--pink-light); color: var(--pink); }
+  .btn-cart-lg {
+    flex: 1;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-cart-lg:hover { background: var(--purple-light); }
+  .btn-buy-lg {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-buy-lg:hover { background: #e05580; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #2D2A3E;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* CART SIDEBAR */
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background: white;
+    z-index: 300;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+    transition: right 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-header h3 { font-size: 18px; font-weight: 800; }
+  .cart-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .cart-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-emoji { font-size: 30px; width: 54px; height: 54px; background: var(--purple-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 13px; font-weight: 600; }
+  .cart-item-brand { font-size: 11px; color: var(--purple); }
+  .cart-item-price { font-size: 13px; font-weight: 800; color: var(--purple); }
+  .cart-item-remove { background: none; border: none; color: #ccc; cursor: pointer; font-size: 16px; }
+  .cart-item-remove:hover { color: var(--pink); }
+  .qty-ctrl { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .qty-btn { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); background: white; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--purple); display: flex; align-items: center; justify-content: center; }
+  .qty-btn:hover { background: var(--purple-pale); }
+  .qty-num { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; }
+  .cart-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  .checkout-btn { width: 100%; background: var(--purple); color: white; border: none; border-radius: 12px; padding: 14px; font-size: 15px; font-weight: 700; font-family: 'Nunito', sans-serif; cursor: pointer; }
+  .checkout-btn:hover { background: var(--purple-light); }
+  .cart-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+
+  /* FILTER BAR */
+  .filter-bar { display: flex; align-items: center; gap: 10px; padding: 0 40px 16px; flex-wrap: wrap; }
+  .filter-select {
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    color: var(--text);
+    font-size: 12.5px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .filter-select:focus { border-color: var(--purple); }
+  .filter-search {
+    padding: 7px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    color: var(--text);
+    font-size: 12.5px;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    flex: 1;
+    max-width: 260px;
+  }
+  .filter-search:focus { border-color: var(--purple); }
+  .product-count { margin-left: auto; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+
+  .overlay-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 250;
+  }
+  .overlay-bg.open { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Socio<span>lla</span></div>
+  <div class="nav-search">
+    <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="Cari produk kecantikan..." id="navSearchInput" oninput="filterFromNav()" />
+  </div>
+  <div class="nav-icons">
+    <a href="#" onclick="return false">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Akun</span>
+    </a>
+    <a href="#" onclick="openCart(); return false;" class="cart-badge">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span>Keranjang</span>
+      <span class="badge" id="cartBadge">0</span>
+    </a>
+    <a href="#" onclick="return false">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <span>Wishlist</span>
+    </a>
+  </div>
+</nav>
+
+<!-- SUBNAV -->
+<div class="subnav">
+  <a href="#" class="active" onclick="filterCat('all'); return false;">Semua</a>
+  <a href="#" onclick="filterCat('skincare'); return false;">Skincare</a>
+  <a href="#" onclick="filterCat('makeup'); return false;">Makeup</a>
+  <a href="#" onclick="filterCat('haircare'); return false;">Haircare</a>
+  <a href="#" onclick="filterCat('bodycare'); return false;">Body Care</a>
+  <a href="#" onclick="filterCat('fragrance'); return false;">Parfum</a>
+  <a href="#" onclick="filterCat('tools'); return false;">Tools & Brush</a>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-content">
+    <h2>Glowing Skin<br>Starts Here ✨</h2>
+    <p>Diskon eksklusif untuk produk pilihan hari ini</p>
+    <button class="banner-btn" onclick="filterCat('all')">Belanja Sekarang</button>
+  </div>
+  <div class="banner-badge">
+    <span class="num">20</span>
+    <span class="extra">% EXTRA</span>
+    <span class="label">DISKON</span>
+  </div>
+</div>
+
+<!-- CATEGORIES PILLS -->
+<div class="section">
+  <p class="section-title">Kategori Populer</p>
+  <div class="cats" id="catPills">
+    <span class="cat-pill active" onclick="filterCat('all', this)">Semua Produk</span>
+    <span class="cat-pill" onclick="filterCat('skincare', this)">🌿 Skincare</span>
+    <span class="cat-pill" onclick="filterCat('makeup', this)">💄 Makeup</span>
+    <span class="cat-pill" onclick="filterCat('haircare', this)">💆 Haircare</span>
+    <span class="cat-pill" onclick="filterCat('bodycare', this)">🧴 Body Care</span>
+    <span class="cat-pill" onclick="filterCat('fragrance', this)">🌸 Parfum</span>
+    <span class="cat-pill" onclick="filterCat('tools', this)">🖌️ Face Wash</span>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <input class="filter-search" id="filterSearch" type="text" placeholder="🔍 Cari nama produk..." oninput="renderProducts()" />
+  <select class="filter-select" id="sortSelect" onchange="renderProducts()">
+    <option value="default">Urutkan: Terbaru</option>
+    <option value="price_asc">Harga: Terendah</option>
+    <option value="price_desc">Harga: Tertinggi</option>
+    <option value="rating">Rating Tertinggi</option>
+    <option value="discount">Diskon Terbesar</option>
+  </select>
+  <span class="product-count" id="productCount">0 Produk</span>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" style="padding-top:0">
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <div class="modal-img-side">
+        <div class="modal-img-main" id="modalEmoji">💄</div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-info-side">
+        <div class="modal-brand" id="modalBrand">BRAND</div>
+        <div class="modal-name" id="modalName">Nama Produk</div>
+        <div class="modal-rating-row">
+          <span class="stars" id="modalStars">★★★★★</span>
+          <span class="rating-count" id="modalRatingCount">(0)</span>
+        </div>
+        <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;">
+          <span class="modal-price" id="modalPrice">Rp0</span>
+          <span class="modal-price-orig" id="modalPriceOrig"></span>
+          <span class="modal-discount-badge" id="modalDiscBadge" style="display:none"></span>
+        </div>
+        <div class="modal-section-label">Pilih Shade</div>
+        <div class="shade-options" id="shadeOptions"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <button class="btn-wishlist-lg" onclick="toggleWishlistModal()">♡ Wishlist</button>
+          <button class="btn-cart-lg" onclick="addToCartModal()">🛒 Keranjang</button>
+          <button class="btn-buy-lg" onclick="buyNowModal()">Beli</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="overlay-bg" id="overlayBg" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rp0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout Sekarang →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { id:1, brand:'Skintific', name:'5X Ceramide Barrier Moisture Gel', category:'skincare', price:189000, origPrice:259000, rating:4.8, reviews:2341, Image:'skintific gel.jpg', discount:27, shades:[], desc:'Gel pelembap dengan 5X Ceramide yang memperkuat skin barrier, melembapkan sepanjang hari tanpa rasa lengket.' },
+  { id:2, brand:'Somethinc', name:'Niacinamide + Moisture Beet Serum', category:'skincare', price:149000, origPrice:199000, rating:4.7, reviews:1823, Image: 'somethinc niacinamide.jpg', discount:25, shades:[], desc:'Serum niacinamide 10% yang mencerahkan dan meratakan warna kulit secara efektif.' },
+  { id:3, brand:'TIMELPHORA', name:'Stellar Dust Lip Stain', category:'makeup', price:129000, origPrice:189000, rating:4.5, reviews:876, Image:'timephoria lip hitam.png', discount:32, shades:['#C23B6A','#A52050','#8B1A3E','#E05A80','#FF8FAB'], desc:'Lip stain tahan lama dengan formula ringan yang memberikan warna intens sepanjang hari.' },
+  { id:4, brand:'Wardah', name:'Lightening Series Day Cream SPF 30', category:'skincare', price:65000, origPrice:89000, rating:4.6, reviews:5432, Image: 'wardah cream SPF 30.jpg', discount:27, shades:[], desc:'Krim siang dengan SPF 30 yang melindungi dari sinar UV sekaligus mencerahkan kulit.' },
+  { id:5, brand:'Make Over', name:'Powerstay Foundation', category:'makeup', price:225000, origPrice:285000, rating:4.4, reviews:1234, Image:'make over powerstay foundation.jpg', discount:21, shades:['#F5DEB3','#DEB887','#D2691E','#8B4513','#A0522D'], desc:'Foundation full coverage tahan hingga 24 jam dengan formula bebas minyak.' },
+  { id:6, brand:'Emina', name:'Bright Stuff Moisturizing Cream', category:'skincare', price:28000, origPrice:39000, rating:4.3, reviews:8901, Image:'emina stuff cream.png', discount:28, shades:[], desc:'Krim pelembap ringan dengan vitamin C yang mencerahkan kulit wajah.' },
+  { id:7, brand:'Glad2glow', name:'Centella Acne Gel Cleanser', category:'skincare', price:37000, origPrice:50000, rating:4.9, reviews:432, Image:'glad2glow.png', discount:11, shades:[], desc:'Mengandung Centella Asiatica dan Encapsulated Salicylic Acid, sabun cuci muka ini efektif membersihkan kotoran dan minyak berlebih tanpa merusak skin barrier.' },
+  { id:8, brand:'Harlette', name:'chill oat calming serum ', category:'skincare', price:139000, origPrice:175000, rating:4.7, reviews:3210, Image:'harlette.png', discount:20, shades:[], desc:'serum yang diformulasikan khusus untuk menenangkan kulit kemerahan, meredakan jerawat, dan memperbaiki skin barrier..' },
+  { id:9, brand:'Scarlett Whitening', name:'Fragrance Body Lotion Jolly', category:'bodycare', price:75000, origPrice:99000, rating:4.8, reviews:12543, Image:'scarlett whithening orange.jpg', discount:24, shades:[], desc:'Lotion tubuh dengan aroma segar yang melembapkan dan memutihkan kulit secara merata.' },
+  { id:10, brand:'TRESemme', name:'tresemme keratin smooth', category:'haircare', price:259000, origPrice:329000, rating:4.5, reviews:987, Image:'TreSemme shampoo.jpg', discount:21, shades:[], desc:'rangkaian perawatan rambut yang diformulasikan khusus untuk mengatasi rambut kering, kaku, mengembang, dan susah diatur.' },
+  { id:11, brand:'Darma Angel', name:'Acne Patch Plus with Salicylic acid day 12', category:'skincare', price:189000, origPrice:229000, rating:4.6, reviews:2341, Image:'darma angel acne.jpg', discount:17, shades:[], desc:' menyembuhkan jerawat dalam 12 jam dengan menyerap cairan jerawat, mencegah bekas luka, dan melindungi kulit dari bakteri..' },
+  { id:12, brand:'Crosrx', name:'Low pH Good Morning Gel Cleanser', category:'skincare', price:108000, origPrice:250000, rating:4.7, reviews:1567, Image:'cosrx.png', discount:21, shades:[], desc:'membersihkan wajah tanpa merusak lapisan pelindung (skin barrier).' },
+  { id:13, brand:'Facetology', name:'Triple Sunscren SPF 40 PA++++', category:'skincare', price:115000, origPrice:149000, rating:4.8, reviews:4321, Image:'facetology.png', discount:23, shades:[], desc:'tabir surya hybrid (kombinasi physical dan chemical) yang berfungsi ganda sebagai pelindung kulit dari sinar matahari dan skincaret.' },
+  { id:14, brand:'Anua', name:'Haertleaf 77% Soothing Toner', category:'skincare', price:255000, origPrice:341000, rating:4.3, reviews:2109, Image:'anua.png', discount:23, shades:['#FFE4C4','#FFDAB9','#DEB887','#D2691E','#A0522D'], desc:'Foundation mousse ringan dengan coverage medium yang mudah diblend.' },
+  { id:15, brand:'Garnier', name:'Micellar Cleansing Water', category:'skincare', price:55000, origPrice:69000, rating:4.6, reviews:7654, Image:'garnier.jpg', discount:20, shades:[], desc:'Air micellar pembersih wajah yang lembut, mengangkat kotoran dan makeup dengan sempurna.' },
+  { id:16, brand:'Azarine', name:'Hydrasfoothe Sunscreen Gel SPF 45+++', category:'skincare', price:125000, origPrice:219000, rating:4.5, reviews:3432, Image:'dear me beauty.png', discount:20, shades:[], desc:'Serum vitamin C triple action untuk mencerahkan, meratakan, dan melembutkan kulit wajah.' },
+  { id:17, brand:'Dear Me Beauty', name:'Serum Lip Tint', category:'makeup', price:36000, origPrice:50000, rating:4.4, reviews:1876, Image:'dear me beauty.png', discount:17, shades:['#000000','#1a1a2e','#4a0080','#1b1464'], desc:'Eyeliner cair matte dengan formula tahan air dan ujung brush yang presisi.' },
+  { id:18, brand:'Makarizo', name:'Advisor Hair Recovery Vitamax Vitamin Rambut', category:'haircare', price:12000, origPrice:30000, rating:4.5, reviews:5678, Image:'makarizo.jpg', discount:26, shades:[], desc:' Produk ini bekerja melapisi batang rambut untuk melindunginya dari panas alat catokan atau pengering, sekaligus mengembalikan kilau alaminya..' },
+];
+
+let cart = [];
+let wishlist = [];
+let currentCat = 'all';
+let currentProduct = null;
+
+function formatRupiah(n) {
+  return 'Rp' + n.toLocaleString('id-ID');
+}
+
+function starsHtml(r) {
+  const full = Math.floor(r);
+  const half = r % 1 >= 0.5;
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < full) s += '★';
+    else if (i === full && half) s += '½';
+    else s += '☆';
+  }
+  return s;
+}
+
+function filterCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('filterSearch').value = '';
+  renderProducts();
+}
+
+function filterFromNav() {
+  const val = document.getElementById('navSearchInput').value;
+  document.getElementById('filterSearch').value = val;
+  currentCat = 'all';
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector('.cat-pill').classList.add('active');
+  renderProducts();
+}
+
+function renderProducts() {
+  const searchVal = (document.getElementById('filterSearch').value || document.getElementById('navSearchInput').value || '').toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+
+  let filtered = products.filter(p => {
+    const catOk = currentCat === 'all' || p.category === currentCat;
+    const searchOk = !searchVal || p.name.toLowerCase().includes(searchVal) || p.brand.toLowerCase().includes(searchVal);
+    return catOk && searchOk;
+  });
+
+  if (sort === 'price_asc') filtered.sort((a,b) => a.price - b.price);
+  else if (sort === 'price_desc') filtered.sort((a,b) => b.price - a.price);
+  else if (sort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+  else if (sort === 'discount') filtered.sort((a,b) => b.discount - a.discount);
+
+  document.getElementById('productCount').textContent = filtered.length + ' Produk';
+
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = filtered.map(p => {
+    const inWish = wishlist.includes(p.id);
+    const imgHtml = p.Image ? ('<img src="img/' + encodeURIComponent(p.Image) + '" alt="' + p.name.replace(/"/g,'') + '">') : ('<div class="product-img-placeholder">' + (p.emoji || '🖼️') + '</div>');
+    return `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img-wrap">
+        ${imgHtml}
+        ${p.discount ? `<span class="discount-tag">-${p.discount}%</span>` : ''}
+        <button class="wishlist-btn ${inWish ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist(${p.id}, this)" title="Wishlist">
+          <svg width="15" height="15" fill="${inWish ? '#FF6B9D' : 'none'}" stroke="${inWish ? '#FF6B9D' : '#999'}" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name" title="${p.name}">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">${starsHtml(p.rating)}</span>
+          <span class="rating-count">(${p.reviews.toLocaleString('id-ID')})</span>
+        </div>
+        <div>
+          <span class="product-price">${formatRupiah(p.price)}</span>
+          ${p.origPrice ? `<span class="product-price-orig">${formatRupiah(p.origPrice)}</span>` : ''}
+        </div>
+        <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id})">+ Keranjang</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleWishlist(id, btn) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    btn.classList.remove('active');
+    btn.querySelector('svg').setAttribute('fill','none');
+    btn.querySelector('svg').setAttribute('stroke','#999');
+    showToast('Dihapus dari Wishlist');
+  } else {
+    wishlist.push(id);
+    btn.classList.add('active');
+    btn.querySelector('svg').setAttribute('fill','#FF6B9D');
+    btn.querySelector('svg').setAttribute('stroke','#FF6B9D');
+    showToast('❤️ Ditambahkan ke Wishlist!');
+  }
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartBadge();
+  showToast('🛒 ' + p.name.slice(0,30) + '... ditambahkan!');
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('overlayBg').classList.add('open');
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('overlayBg').classList.remove('open');
+}
+
+function renderCart() {
+  const list = document.getElementById('cartItemsList');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">🛒<br><br>Keranjang masih kosong.<br>Yuk mulai belanja!</div>';
+    document.getElementById('cartTotal').textContent = formatRupiah(0);
+    return;
+  }
+  list.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">${item.brand}</div>
+        <div class="cart-item-name">${item.name.slice(0,40)}${item.name.length > 40 ? '...' : ''}</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="cart-item-price">${formatRupiah(item.price * item.qty)}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})">🗑</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,x) => s + x.price * x.qty, 0);
+  document.getElementById('cartTotal').textContent = formatRupiah(total);
+}
+
+function changeQty(i, delta) {
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  updateCartBadge();
+  renderCart();
+}
+
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  updateCartBadge();
+  renderCart();
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast('Keranjang kosong!'); return; }
+  showToast('✅ Pesanan berhasil! Terima kasih telah berbelanja 💜');
+  cart = [];
+  updateCartBadge();
+  renderCart();
+  setTimeout(closeCart, 1500);
+}
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  const p = currentProduct;
+  document.getElementById('modalEmoji').textContent = p.emoji;
+  document.getElementById('modalBrand').textContent = p.brand;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalStars').textContent = starsHtml(p.rating);
+  document.getElementById('modalRatingCount').textContent = '(' + p.reviews.toLocaleString('id-ID') + ' ulasan)';
+  document.getElementById('modalPrice').textContent = formatRupiah(p.price);
+  const origEl = document.getElementById('modalPriceOrig');
+  const discEl = document.getElementById('modalDiscBadge');
+  if (p.origPrice) {
+    origEl.textContent = formatRupiah(p.origPrice);
+    discEl.style.display = 'inline-block';
+    discEl.textContent = '-' + p.discount + '%';
+  } else {
+    origEl.textContent = '';
+    discEl.style.display = 'none';
+  }
+  const shadesEl = document.getElementById('shadeOptions');
+  if (p.shades && p.shades.length > 0) {
+    shadesEl.innerHTML = p.shades.map((c,i) => `<div class="shade-dot ${i===0?'active':''}" style="background:${c}" onclick="selectShade(this)" title="${c}"></div>`).join('');
+    shadesEl.previousElementSibling.style.display = 'block';
+  } else {
+    shadesEl.innerHTML = '<span style="font-size:12px;color:var(--text-muted)">Satu ukuran tersedia</span>';
+    shadesEl.previousElementSibling.style.display = 'none';
+  }
+  document.getElementById('modalDesc').textContent = p.desc;
+  const thumbsEl = document.getElementById('modalThumbs');
+  const firstThumb = p.Image ? ('<div class="modal-thumb active" onclick="selectThumb(this,\'img:' + encodeURIComponent(p.Image) + '\')"><img src="img/' + encodeURIComponent(p.Image) + '" alt="thumb" style="width:100%;height:100%;object-fit:cover;border-radius:6px;"></div>') : (`<div class="modal-thumb active" onclick="selectThumb(this,'${p.emoji || '🖼️'}')">${p.emoji || '🖼️'}</div>`);
+  thumbsEl.innerHTML = firstThumb + [ '📦', '🔍' ].map((e,i) => `<div class="modal-thumb" onclick="selectThumb(this,'${e}')">${e}</div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectShade(el) {
+  document.querySelectorAll('.shade-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectThumb(el, emoji) {
+  document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const main = document.getElementById('modalEmoji');
+  if (typeof emoji === 'string' && emoji.startsWith('img:')) {
+    const fname = decodeURIComponent(emoji.slice(4));
+    main.innerHTML = '<img src="img/' + encodeURIComponent(fname) + '" alt="' + (currentProduct ? currentProduct.name.replace(/"/g,'') : '') + '" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;">';
+  } else {
+    main.textContent = emoji;
+  }
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    currentProduct = null;
+  }
+}
+
+function addToCartModal() {
+  if (!currentProduct) return;
+  addToCart(currentProduct.id);
+  closeModal();
+}
+
+function buyNowModal() {
+  if (!currentProduct) return;
+  addToCart(currentProduct.id);
+  closeModal();
+  setTimeout(() => openCart(), 200);
+}
+
+function toggleWishlistModal() {
+  if (!currentProduct) return;
+  const id = currentProduct.id;
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    showToast('Dihapus dari Wishlist');
+  } else {
+    wishlist.push(id);
+    showToast('❤️ Ditambahkan ke Wishlist!');
+  }
+  renderProducts();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+renderProducts();
+</script>
+</body>
+</html>

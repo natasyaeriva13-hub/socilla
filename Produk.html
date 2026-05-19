@@ -1,0 +1,80 @@
+<!-- PRODUCTS -->
+<div class="section" style="padding-top:0">
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <div class="modal-img-side">
+        <div class="modal-img-main" id="modalEmoji">💄</div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-info-side">
+        <div class="modal-brand" id="modalBrand">BRAND</div>
+        <div class="modal-name" id="modalName">Nama Produk</div>
+        <div class="modal-rating-row">
+          <span class="stars" id="modalStars">★★★★★</span>
+          <span class="rating-count" id="modalRatingCount">(0)</span>
+        </div>
+        <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;">
+          <span class="modal-price" id="modalPrice">Rp0</span>
+          <span class="modal-price-orig" id="modalPriceOrig"></span>
+          <span class="modal-discount-badge" id="modalDiscBadge" style="display:none"></span>
+        </div>
+        <div class="modal-section-label">Pilih Shade</div>
+        <div class="shade-options" id="shadeOptions"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <button class="btn-wishlist-lg" onclick="toggleWishlistModal()">♡ Wishlist</button>
+          <button class="btn-cart-lg" onclick="addToCartModal()">🛒 Keranjang</button>
+          <button class="btn-buy-lg" onclick="buyNowModal()">Beli</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="overlay-bg" id="overlayBg" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rp0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout Sekarang →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { id:1, brand:'Skintific', name:'5X Ceramide Barrier Moisture Gel', category:'skincare', price:189000, origPrice:259000, rating:4.8, reviews:2341, Image:'skintific gel.jpg', discount:27, shades:[], desc:'Gel pelembap dengan 5X Ceramide yang memperkuat skin barrier, melembapkan sepanjang hari tanpa rasa lengket.' },
+  { id:2, brand:'Somethinc', name:'Niacinamide + Moisture Beet Serum', category:'skincare', price:149000, origPrice:199000, rating:4.7, reviews:1823, Image: 'somethinc niacinamide.jpg', discount:25, shades:[], desc:'Serum niacinamide 10% yang mencerahkan dan meratakan warna kulit secara efektif.' },
+  { id:3, brand:'TIMELPHORA', name:'Stellar Dust Lip Stain', category:'makeup', price:129000, origPrice:189000, rating:4.5, reviews:876, Image:'timephoria lip hitam.png', discount:32, shades:['#C23B6A','#A52050','#8B1A3E','#E05A80','#FF8FAB'], desc:'Lip stain tahan lama dengan formula ringan yang memberikan warna intens sepanjang hari.' },
+  { id:4, brand:'Wardah', name:'Lightening Series Day Cream SPF 30', category:'skincare', price:65000, origPrice:89000, rating:4.6, reviews:5432, Image: 'wardah cream SPF 30.jpg', discount:27, shades:[], desc:'Krim siang dengan SPF 30 yang melindungi dari sinar UV sekaligus mencerahkan kulit.' },
+  { id:5, brand:'Make Over', name:'Powerstay Foundation', category:'makeup', price:225000, origPrice:285000, rating:4.4, reviews:1234, Image:'make over powerstay foundation.jpg', discount:21, shades:['#F5DEB3','#DEB887','#D2691E','#8B4513','#A0522D'], desc:'Foundation full coverage tahan hingga 24 jam dengan formula bebas minyak.' },
+  { id:6, brand:'Emina', name:'Bright Stuff Moisturizing Cream', category:'skincare', price:28000, origPrice:39000, rating:4.3, reviews:8901, Image:'emina stuff cream.png', discount:28, shades:[], desc:'Krim pelembap ringan dengan vitamin C yang mencerahkan kulit wajah.' },
+  { id:7, brand:'Glad2glow', name:'Centella Acne Gel Cleanser', category:'skincare', price:37000, origPrice:50000, rating:4.9, reviews:432, Image:'glad2glow.png', discount:11, shades:[], desc:'Mengandung Centella Asiatica dan Encapsulated Salicylic Acid, sabun cuci muka ini efektif membersihkan kotoran dan minyak berlebih tanpa merusak skin barrier.' },
+  { id:8, brand:'Harlette', name:'chill oat calming serum ', category:'skincare', price:139000, origPrice:175000, rating:4.7, reviews:3210, Image:'harlette.png', discount:20, shades:[], desc:'serum yang diformulasikan khusus untuk menenangkan kulit kemerahan, meredakan jerawat, dan memperbaiki skin barrier..' },
+  { id:9, brand:'Scarlett Whitening', name:'Fragrance Body Lotion Jolly', category:'bodycare', price:75000, origPrice:99000, rating:4.8, reviews:12543, Image:'scarlett whithening orange.jpg', discount:24, shades:[], desc:'Lotion tubuh dengan aroma segar yang melembapkan dan memutihkan kulit secara merata.' },
+  { id:10, brand:'TRESemme', name:'tresemme keratin smooth', category:'haircare', price:259000, origPrice:329000, rating:4.5, reviews:987, Image:'TreSemme shampoo.jpg', discount:21, shades:[], desc:'rangkaian perawatan rambut yang diformulasikan khusus untuk mengatasi rambut kering, kaku, mengembang, dan susah diatur.' },
+  { id:11, brand:'Darma Angel', name:'Acne Patch Plus with Salicylic acid day 12', category:'skincare', price:189000, origPrice:229000, rating:4.6, reviews:2341, Image:'darma angel acne.jpg', discount:17, shades:[], desc:' menyembuhkan jerawat dalam 12 jam dengan menyerap cairan jerawat, mencegah bekas luka, dan melindungi kulit dari bakteri..' },
+  { id:12, brand:'Crosrx', name:'Low pH Good Morning Gel Cleanser', category:'skincare', price:108000, origPrice:250000, rating:4.7, reviews:1567, Image:'cosrx.png', discount:21, shades:[], desc:'membersihkan wajah tanpa merusak lapisan pelindung (skin barrier).' },
+  { id:13, brand:'Facetology', name:'Triple Sunscren SPF 40 PA++++', category:'skincare', price:115000, origPrice:149000, rating:4.8, reviews:4321, Image:'facetology.png', discount:23, shades:[], desc:'tabir surya hybrid (kombinasi physical dan chemical) yang berfungsi ganda sebagai pelindung kulit dari sinar matahari dan skincaret.' },
+  { id:14, brand:'Anua', name:'Haertleaf 77% Soothing Toner', category:'skincare', price:255000, origPrice:341000, rating:4.3, reviews:2109, Image:'anua.png', discount:23, shades:['#FFE4C4','#FFDAB9','#DEB887','#D2691E','#A0522D'], desc:'Foundation mousse ringan dengan coverage medium yang mudah diblend.' },
+  { id:15, brand:'Garnier', name:'Micellar Cleansing Water', category:'skincare', price:55000, origPrice:69000, rating:4.6, reviews:7654, Image:'garnier.jpg', discount:20, shades:[], desc:'Air micellar pembersih wajah yang lembut, mengangkat kotoran dan makeup dengan sempurna.' },
+  { id:16, brand:'Azarine', name:'Hydrasfoothe Sunscreen Gel SPF 45+++', category:'skincare', price:125000, origPrice:219000, rating:4.5, reviews:3432, Image:'dear me beauty.png', discount:20, shades:[], desc:'Serum vitamin C triple action untuk mencerahkan, meratakan, dan melembutkan kulit wajah.' },
+  { id:17, brand:'Dear Me Beauty', name:'Serum Lip Tint', category:'makeup', price:36000, origPrice:50000, rating:4.4, reviews:1876, Image:'dear me beauty.png', discount:17, shades:['#000000','#1a1a2e','#4a0080','#1b1464'], desc:'Eyeliner cair matte dengan formula tahan air dan ujung brush yang presisi.' },
+  { id:18, brand:'Makarizo', name:'Advisor Hair Recovery Vitamax Vitamin Rambut', category:'haircare', price:12000, origPrice:30000, rating:4.5, reviews:5678, Image:'makarizo.jpg', discount:26, shades:[], desc:' Produk ini bekerja melapisi batang rambut untuk melindunginya dari panas alat catokan atau pengering, sekaligus mengembalikan kilau alaminya..' },
+];
